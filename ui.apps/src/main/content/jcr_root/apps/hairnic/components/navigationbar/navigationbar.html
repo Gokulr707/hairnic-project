@@ -1,0 +1,83 @@
+<sly data-sly-use.model="com.aem.hairnic.core.models.NavigationBar">
+
+<div class="container-fluid sticky-top">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-light p-0">
+
+            <!-- BRAND -->
+            <a href="${model.menuItems[0].path}" class="navbar-brand">
+                <h2 class="text-white">Hairnic</h2>
+            </a>
+
+            <!-- TOGGLER -->
+            <button type="button"
+                    class="navbar-toggler ms-auto me-0"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- NAV -->
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto">
+
+                    <sly data-sly-list.item="${model.menuItems}">
+
+                        <!-- NORMAL LINK (NO CHILD PAGES) -->
+                        <a data-sly-test="${!item.hasChildren}"
+                           data-sly-attribute.href="${!item.active ? item.path : ''}"
+                           class="nav-item nav-link ${item.active ? 'active' : ''}">
+                            ${item.title}
+                        </a>
+
+                        <!-- DROPDOWN (HAS CHILD PAGES) -->
+                        <div data-sly-test="${item.hasChildren}"
+                             class="nav-item dropdown">
+
+                            <a href="${item.path}"
+                               class="nav-link dropdown-toggle ${item.active ? 'active' : ''}"
+                               data-bs-toggle="dropdown">
+                                ${item.title}
+                            </a>
+
+                            <div class="dropdown-menu bg-light mt-2">
+                                <sly data-sly-list.child="${item.children}">
+                                    <sly data-sly-test="${currentPage.path == child.path}">
+                                        <span class="dropdown-item active">${child.title}</span>
+                                    </sly>
+
+                                    <sly data-sly-test="${currentPage.path != child.path}">
+                                        <a href="${child.path}.html" class="dropdown-item">
+                                            ${child.title}
+                                        </a>
+                                    </sly>
+                                </sly>
+                            </div>
+
+                        </div>
+
+                    </sly>
+
+                </div>
+
+                <!-- CTA -->
+                <a href="https://htmlcodex.com/downloading/?item=2727"
+                   class="btn btn-dark py-2 px-4 d-none d-lg-inline-block">
+                    Buy Pro Version
+                </a>
+                <div class="navbar-nav ms-auto">
+                <sly data-sly-list.item="${model.menuItems}">
+                    <sly data-sly-test="${item.title == 'Cart'}">
+                        <a href="${item.path}" class="nav-item nav-link cart-link">
+                            <i class="bi bi-cart"></i>
+                            <span class="cart-count">${model.cartCount}</span>
+                        </a>
+                    </sly>
+                </sly>
+                </div>
+            </div>
+
+        </nav>
+    </div>
+</div>
+</sly>

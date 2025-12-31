@@ -1,0 +1,43 @@
+.my-cart {
+  max-width: 600px;
+  margin: 20px auto;
+  font-family: Arial, sans-serif;
+}
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cart-table th, .cart-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+.cart-table th {
+  background-color: #f4f4f4;
+}
+
+.btn-cart {
+  padding: 5px 10px;
+  margin: 0 2px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 4px;
+}
+
+.btn-cart.add {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-cart.remove {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-cart:hover {
+  opacity: 0.8;
+}

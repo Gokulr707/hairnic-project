@@ -1,0 +1,7 @@
+{
+    "scripts": [
+        "create path (sling:OrderedFolder) /content/dam/hairnic",
+        "create path (nt:unstructured) /content/dam/hairnic/jcr:content",
+        "set properties on /content/dam/hairnic/jcr:content\n  set cq:conf{String} to /conf/hairnic\n  set jcr:title{String} to \"Hairnic\"\nend"
+    ]
+}

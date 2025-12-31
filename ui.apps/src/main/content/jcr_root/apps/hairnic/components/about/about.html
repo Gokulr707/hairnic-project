@@ -1,0 +1,36 @@
+<sly data-sly-use.model="com.aem.hairnic.core.models.ContentItem">
+
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+
+                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                    <img class="img-fluid animated pulse infinite"
+                         src="${model.image @ context='uri'}"
+                         alt="${model.heading}">
+                </div>
+
+                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+
+                    <h1 class="text-primary mb-4">
+                        ${model.heading}
+                        <span class="fw-light text-dark">
+                        ${model.highlight}
+                    </span>
+                    </h1>
+
+                    <p class="mb-4">${model.description}</p>
+
+                    <a class="btn btn-primary py-2 px-4"
+                       href="${model.link @ extension='html'}"
+                       data-sly-test="${model.link}">
+                        ${model.text}
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</sly>

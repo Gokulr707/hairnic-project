@@ -1,0 +1,38 @@
+<sly data-sly-use.model="com.aem.hairnic.core.models.CartModel">
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="row g-4">
+
+                <sly data-sly-list.product="${model.products}">
+                    <div class="col-md-6 col-lg-3 wow fadeIn"
+                         data-wow-delay="0.1s}">
+
+                        <div class="product-item text-center border h-100 p-4">
+
+                            <img class="img-fluid mb-4"
+                                 src="${product.image @ context='uri'}"
+                                 alt="${product.name}">
+
+                            <a href="${product.link @ extension='html'}"
+                               class="h6 d-inline-block mb-2">
+                                ${product.name}
+                            </a>
+                            <h5 class="text-primary mb-3">
+                                $${product.sku_id}
+                            </h5>
+                            <h5 class="text-primary mb-3">
+                                $${product.price}
+                            </h5>
+
+                            <a href="javascript:void(0)" class="btn btn-outline-primary px-3 remove-cart-one" data-product-id="${product.id}"> - </a>
+                            <span>${product.quantity}</span>
+                            <a href="javascript:void(0)" class="btn btn-outline-primary px-3 remove-cart-one" data-product-id="${product.id}"> + </a>
+
+                        </div>
+                    </div>
+                </sly>
+
+            </div>
+        </div>
+    </div>
+</sly>

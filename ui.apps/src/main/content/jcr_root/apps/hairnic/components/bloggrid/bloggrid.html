@@ -1,0 +1,65 @@
+<sly data-sly-use.model="com.aem.hairnic.core.models.BlogGridModel">
+
+    <div class="container-fluid py-5">
+        <div class="container">
+
+            <!-- Section Header -->
+            <div class="mx-auto text-center wow fadeIn"
+                 data-wow-delay="0.1s"
+                 style="max-width: 600px;">
+
+                <h1 class="text-primary mb-3">
+                <span class="fw-light text-dark">
+                    ${model.sectionHighlight}
+                </span>
+                    ${model.sectionTitle}
+                </h1>
+
+                <p class="mb-5">${model.sectionDescription}</p>
+            </div>
+
+            <!-- Blogs -->
+            <div class="row g-4">
+
+                <sly data-sly-list.blog="${model.blogs}">
+                    <div class="col-md-6 col-lg-4 wow fadeIn"
+                         data-wow-delay="${blog.animationDelay}">
+
+                        <div class="blog-item border h-100 p-4">
+
+                            <img class="img-fluid mb-4"
+                                 src="${blog.image @ context='uri'}"
+                                 alt="${blog.title}">
+
+                            <a href="${blog.link @ extension='html'}"
+                               class="h5 lh-base d-inline-block">
+                                ${blog.title}
+                            </a>
+
+                            <div class="d-flex text-black-50 mb-2">
+                                <div class="pe-3">
+                                    <small class="fa fa-eye me-1"></small>
+                                    <small>${blog.views} Views</small>
+                                </div>
+                                <div class="pe-3">
+                                    <small class="fa fa-comments me-1"></small>
+                                    <small>${blog.comments} Comments</small>
+                                </div>
+                            </div>
+
+                            <p class="mb-4">${blog.description}</p>
+
+                            <a href="${blog.link @ extension='html'}"
+                               class="btn btn-outline-primary px-3">
+                                Read More
+                            </a>
+
+                        </div>
+                    </div>
+                </sly>
+
+            </div>
+        </div>
+    </div>
+
+</sly>

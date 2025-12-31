@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/conf/hairnic" mode="merge"/>
+    <filter root="/content/hairnic" mode="merge"/>
+    <filter root="/content/dam/hairnic" mode="merge">
+        <exclude pattern="/content/dam/hairnic(/.*)?"/>
+        <include pattern="/content/dam/hairnic/jcr:content(/.*)?"/>
+    </filter>
+    <filter root="/content/dam/hairnic/asset.jpg" mode="merge"/>
+    <filter root="/content/experience-fragments/hairnic" mode="merge"/>
+</workspaceFilter>

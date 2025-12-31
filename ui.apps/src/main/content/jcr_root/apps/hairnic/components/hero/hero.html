@@ -1,0 +1,18 @@
+<sly data-sly-use.model="com.aem.hairnic.core.models.HeroModel">
+<div class="container-fluid bg-primary hero-header mb-5">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 text-center text-lg-start">
+                <h3 class="fw-light text-white animated slideInRight">${model.subtitle}</h3>
+                <h1 class="display-4 text-white animated slideInRight">${model.title}</h1>
+                <p class="text-white mb-4 animated slideInRight">${model.description}</p>
+                <a href="${model.primaryCtaLink}" class="btn btn-dark py-2 px-4 me-3 animated slideInRight">${model.primaryCtaText}</a>
+                <a href="${model.secondaryCtaLink}" class="btn btn-outline-dark py-2 px-4 animated slideInRight"> ${model.secondaryCtaText}</a>
+            </div>
+            <div class="col-lg-6">
+                <img class="img-fluid animated pulse infinite" src="${model.image}" alt="${model.imageAlt}">
+            </div>
+        </div>
+    </div>
+</div>
+</sly>

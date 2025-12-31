@@ -1,0 +1,65 @@
+<sly data-sly-use.model="com.aem.hairnic.core.models.ProductGridModel">
+
+    <div class="container-fluid py-5">
+        <div class="container">
+
+            <!-- Section Header -->
+            <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 600px;">
+                <h1 class="text-primary mb-3">
+                    <span class="fw-light text-dark">${model.sectionHighlight}</span>
+                    ${model.sectionTitle}
+                </h1>
+                <p class="mb-5">${model.sectionDescription}</p>
+            </div>
+
+            <!-- Products -->
+            <div class="row g-4">
+
+                <sly data-sly-list.product="${model.products}">
+                    <div class="col-md-6 col-lg-3 wow fadeIn"
+                         data-wow-delay="0.1s}">
+
+                        <div class="product-item text-center border h-100 p-4">
+
+                            <img class="img-fluid mb-4"
+                                 src="${product.image @ context='uri'}"
+                                 alt="${product.title}">
+
+                            <!-- Rating -->
+                            <div class="mb-2">
+                                <sly data-sly-list.star="${product.stars}">
+                                    <small class="fa fa-star text-primary"></small>
+                                </sly>
+                                <small>(${product.reviewCount})</small>
+                            </div>
+
+                            <a href="${product.link @ extension='html'}"
+                               class="h6 d-inline-block mb-2">
+                                ${product.title}
+                            </a>
+
+                            <h5 class="text-primary mb-3">
+                                $${product.price}
+                            </h5>
+
+                            <a href="${product.inCart ? '/content/hairnic/cart.html' : 'javascript:void(0)'}"
+                               class="btn btn-outline-primary px-3 ${product.inCart ? 'go-to-cart' : 'add-to-cart'}"
+                               data-product-id="${product.id}"
+                               data-product-name="${product.title}"
+                               data-product-image="${product.image @ context='uri'}"
+                               data-product-link="${product.link @ extension='html'}"
+                               data-product-price="${product.price}">
+                                ${product.inCart ? 'Go To Cart' : 'Add To Cart'}
+                            </a>
+                            <!--<a href="javascript:void(0)" class="btn btn-outline-primary px-3 remove-cart-one" data-product-id="${product.id}"> - </a>
+                                <span class="mx-2">2</span>
+                            <a href="javascript:void(0)" class="btn btn-outline-primary px-3 remove-cart-one" data-product-id="${product.id}"> + </a>-->
+                        </div>
+                    </div>
+                </sly>
+
+            </div>
+        </div>
+    </div>
+
+</sly>

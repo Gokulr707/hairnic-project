@@ -1,0 +1,74 @@
+<sly data-sly-use.footer="com.aem.hairnic.core.models.FooterModel">
+
+<div class="container-fluid bg-white footer">
+    <div class="container py-5">
+        <div class="row g-5">
+
+            <!-- Logo & Description -->
+            <div class="col-md-6 col-lg-3">
+                <a href="${footer.siteLink}" class="d-inline-block mb-3">
+                    <h1 class="text-primary">${footer.siteTitle}</h1>
+                </a>
+                <p>${footer.siteDescription}</p>
+            </div>
+
+            <!-- Get In Touch -->
+            <div class="col-md-6 col-lg-3">
+                <h5 class="mb-4">${footer.contactTitle}</h5>
+                <sly data-sly-list.contact="${footer.contacts}">
+                <p><i class="fa fa-${contact.icon} me-3"></i>${contact.text}</p>
+                </sly>
+                <div class="d-flex pt-2">
+                    <sly data-sly-list.social="${footer.socialLinks}">
+                        <a class="btn btn-square btn-outline-primary me-1"
+                           href="${social.link @ context='uri'}"
+                           target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-${social.icon}"></i>
+                        </a>
+                    </sly>
+                </div>
+            </div>
+
+
+            <!-- Products -->
+            <div class="col-md-6 col-lg-3">
+                <h5 class="mb-4">${footer.productTitle}</h5>
+                <sly data-sly-list.product="${footer.products}">
+                    <a class="btn btn-link" href="${product.pageLink}">${product.text}</a>
+                </sly>
+            </div>
+
+            <!-- Popular Links -->
+            <div class="col-md-6 col-lg-3">
+                <h5 class="mb-4">${footer.externalLinkTitle}</h5>
+                <sly data-sly-list.links="${footer.popularLinks}">
+                    <a class="btn btn-link" href="${links.pageLink}">${links.text}</a>
+                </sly>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="container">
+        <div class="copyright">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    &copy; <a class="border-bottom" href="${footer.siteLink}">${footer.siteTitle}</a>, All Right Reserved.
+
+                    <!--/*** The author’s attribution link must remain intact in the template. ***/-->
+                    <!--/*** If you wish to remove this credit link, please purchase the Pro Version . ***/-->
+                    Designed By <a class="border-bottom" href="${footer.designerLink}">${footer.designerName}</a>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="footer-menu">
+                        <sly data-sly-list.menu="${footer.footerMenu}">
+                        <a href="${menu.pageLink}">${menu.text}</a>
+                        </sly>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</sly>

@@ -1,0 +1,21 @@
+<sly data-sly-use.model="com.aem.hairnic.core.models.FeaturesModel">
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="row g-4">
+            <sly data-sly-list.card="${model.cards}">
+            <div class="col-lg-4 wow fadeIn" data-wow-delay="0.1s">
+                <a href="${card.link}" class="text-decoration-none" data-sly-test="${card.link}">
+                <div class="feature-item position-relative bg-primary text-center p-3">
+                    <div class="border py-5 px-3">
+                        <i class="fa fa-${card.icon} fa-3x text-dark mb-4"></i>
+                        <h5 class="text-white mb-0" data-sly-test="${card.title}">${card.title}</h5>
+                        <h5 class="fw-light text-white" data-sly-test="${card.description}">${card.description}</h5>
+                    </div>
+                </div>
+                </a>
+            </div>
+            </sly>
+        </div>
+    </div>
+</div>
+</sly>
